@@ -52,6 +52,8 @@ jobs:
         env:
           RUN_NATIVE: '1'
         run: |
+          # Python subprocess cannot resolve the npm .cmd shim by bare name on Windows.
+          if [[ "$RUNNER_OS" == Windows ]]; then export LMSCRIPT_BIN="$(cygpath -w "$(command -v lmscript.cmd)")"; fi
           lmscript test.lms
           [[ "$('build/lmcode-java-sample${{ matrix.ext }}' --version | tr -d '\r')" == "lmcode-java-sample $SAMPLE_VERSION" ]]
           mkdir -p dist
