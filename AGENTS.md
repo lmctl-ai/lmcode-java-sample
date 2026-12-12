@@ -2,6 +2,13 @@
 
 Java 21 shop sample host for the shared lmcode corpus, with the SDK (`io.lmctl.lmcode`) vendored from lmctl-ai/lmcode-java under `vendor/`. Entry points: `src/main/java/io/lmctl/sample/Shop.java` (domain and bindings) and `Main.java` (CLI protocol).
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcode-java-sample
+depends_on: lmctl-ai/lmcode-cpp, lmctl-ai/lmcode-java
+```
+
 ## Start here
 
 - Read [durable-memory/index.md](durable-memory/index.md) first; it is the durable project memory (purpose, decisions, build/test, gotchas, status).
